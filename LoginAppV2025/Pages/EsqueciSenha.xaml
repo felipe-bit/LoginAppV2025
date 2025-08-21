@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:LoginAppV2025.ViewModels"
+             x:Class="LoginAppV2025.Pages.EsqueciSenha"
+             Title="Esqueci Senha"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#1E8382">
+
+    <ContentPage.BindingContext>
+        <viewmodels:EsqueciSenhaViewModel/>
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="Auto, *">
+        <ImageButton Source="back_arrow_icon.png" Command="{Binding VoltarCommand}"
+                     HeightRequest="25"
+                     WidthRequest="25"
+                     HorizontalOptions="Start"
+                     VerticalOptions="Center"
+                     Margin="20"
+                     BackgroundColor="Transparent"/>
+
+        <VerticalStackLayout Grid.Row="1" 
+                             Spacing="15" 
+                             Padding="30,0" 
+                             VerticalOptions="Center">
+
+            <Label 
+                Text="Redefinir Senha"
+                FontSize="32"
+                FontAttributes="Bold"
+                TextColor="White"
+                HorizontalOptions="Center"
+                Margin="0,0,0,30"/>
+
+            <VerticalStackLayout Spacing="15" IsVisible="{Binding IsPasso1Visivel}">
+                <Label
+                    Text="Digite seu e-mail para enviarmos um código de verificação."
+                    TextColor="White"
+                    HorizontalTextAlignment="Center"/>
+
+                <Frame Style="{StaticResource EntryFrame}">
+                    <Entry Placeholder="Seu e-mail"
+                           Text="{Binding Email}"
+                           Keyboard="Email"
+                           TextColor="Black"
+                           PlaceholderColor="Gray"/>
+                </Frame>
+
+                <Button Text="Enviar Código"
+                        Command="{Binding EnviarCodigoCommand}"
+                        Style="{StaticResource MainButton}"/>
+            </VerticalStackLayout>
+
+
+            <VerticalStackLayout Spacing="15" IsVisible="{Binding IsPasso2Visivel}">
+                <Label
+                    Text="Enviamos um código para seu e-mail. Insira-o abaixo para continuar."
+                    TextColor="White"
+                    HorizontalTextAlignment="Center"/>
+
+                <Frame Style="{StaticResource EntryFrame}">
+                    <Entry Placeholder="Código de 6 dígitos"
+                           Text="{Binding Codigo}"
+                           Keyboard="Numeric"
+                           MaxLength="6"
+                           TextColor="Black"
+                           PlaceholderColor="Gray"/>
+                </Frame>
+
+                <Frame Style="{StaticResource EntryFrame}">
+                    <Entry Placeholder="Nova senha"
+                           Text="{Binding NovaSenha}"
+                           IsPassword="True"
+                           TextColor="Black"
+                           PlaceholderColor="Gray"/>
+                </Frame>
+
+                <Frame Style="{StaticResource EntryFrame}">
+                    <Entry Placeholder="Confirme a nova senha"
+                           Text="{Binding ConfirmarNovaSenha}"
+                           IsPassword="True"
+                           TextColor="Black"
+                           PlaceholderColor="Gray"/>
+                </Frame>
+
+                <Button Text="Redefinir Senha"
+                        Command="{Binding RedefinirSenhaCommand}"
+                        Style="{StaticResource MainButton}"/>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

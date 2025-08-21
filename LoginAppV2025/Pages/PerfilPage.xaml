@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:LoginAppV2025.ViewModels"
+             x:Class="LoginAppV2025.Pages.PerfilPage"
+             Title="Meu Perfil"
+             BackgroundColor="#1E8382">
+
+    <ContentPage.BindingContext>
+        <viewmodels:PerfilViewModel/>
+    </ContentPage.BindingContext>
+
+    <VerticalStackLayout Spacing="20" Padding="30" VerticalOptions="Center">
+
+        <Border StrokeThickness="0"
+                HeightRequest="150"
+                WidthRequest="150"
+                HorizontalOptions="Center"
+                StrokeShape="RoundRectangle 80">
+            <Image Source="{Binding CaminhoFotoPerfil}" Aspect="AspectFill" />
+        </Border>
+
+        <Label Text="{Binding Nome}"
+               TextColor="White"
+               FontSize="28"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+
+        <Label Text="{Binding Email}"
+               TextColor="White"
+               FontSize="18"
+               HorizontalOptions="Center" />
+
+        <Button Text="Alterar Foto"
+                Command="{Binding AlterarFotoCommand}"
+                Style="{StaticResource MainButton}"
+                Margin="0,20,0,0" />
+    </VerticalStackLayout>
+</ContentPage>

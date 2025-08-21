@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:LoginAppV2025.ViewModels"
+             x:Class="LoginAppV2025.Pages.HomePage"
+             Title="HomePage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#1E8382">
+
+    <ContentPage.Resources>
+        <Color x:Key="PrimaryColor">#1E8382</Color>
+        <Color x:Key="TextColor">White</Color>
+        <Color x:Key="SelectedIconColor">#FFFFFF</Color>
+        <Color x:Key="UnselectedIconColor">#B0DFDE</Color>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto, *, Auto"
+          BackgroundColor="{StaticResource PrimaryColor}">
+
+        <Frame Grid.Row="0" Padding="15" BorderColor="Transparent" BackgroundColor="{StaticResource PrimaryColor}">
+            <Grid ColumnDefinitions="*, Auto, *">
+
+                <Label Grid.Column="1" Text="Fotos"
+                       TextColor="{StaticResource TextColor}"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"/>
+
+                <ImageButton Grid.Column="2"
+                             Command="{Binding IrParaPerfilCommand}"
+                             HeightRequest="30"
+                             WidthRequest="30"
+                             HorizontalOptions="End"
+                             VerticalOptions="Center"
+                             BackgroundColor="Transparent">
+                    <ImageButton.Source>
+                        <FontImageSource Glyph="&#xf007;" FontFamily="FontAwesome" Color="White"/>
+                    </ImageButton.Source>
+                </ImageButton>
+
+            </Grid>
+        </Frame>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="15" Padding="10">
+
+                <Label Text="6 de Maio"
+                       TextColor="{StaticResource TextColor}"
+                       FontSize="16"
+                       Margin="5,0"/>
+
+                <FlexLayout Wrap="Wrap" JustifyContent="SpaceBetween">
+                    <Border StrokeShape="RoundRectangle 15" StrokeThickness="0" WidthRequest="115" HeightRequest="115" Margin="5">
+                        <Image Aspect="AspectFill" Source="https://picsum.photos/id/1027/200" />
+                    </Border>
+                    <Border StrokeShape="RoundRectangle 15" StrokeThickness="0" WidthRequest="115" HeightRequest="115" Margin="5">
+                        <Image Aspect="AspectFill" Source="https://picsum.photos/id/1025/200" />
+                    </Border>
+                    <Border StrokeShape="RoundRectangle 15" StrokeThickness="0" WidthRequest="115" HeightRequest="115" Margin="5">
+                        <Image Aspect="AspectFill" Source="https://picsum.photos/id/103/200" />
+                    </Border>
+                    <Border StrokeShape="RoundRectangle 15" StrokeThickness="0" WidthRequest="115" HeightRequest="115" Margin="5">
+                        <Image Aspect="AspectFill" Source="https://picsum.photos/id/1040/200" />
+                    </Border>
+                    <Border StrokeShape="RoundRectangle 15" StrokeThickness="0" WidthRequest="115" HeightRequest="115" Margin="5">
+                        <Image Aspect="AspectFill" Source="https://picsum.photos/id/1041/200" />
+                    </Border>
+                    <Border StrokeShape="RoundRectangle 15" StrokeThickness="0" WidthRequest="115" HeightRequest="115" Margin="5">
+                        <Image Aspect="AspectFill" Source="https://picsum.photos/id/1043/200" />
+                    </Border>
+                </FlexLayout>
+
+                <Label Text="8 de Maio"
+                       TextColor="{StaticResource TextColor}"
+                       FontSize="16"
+                       Margin="5,10,5,0"/>
+
+                <FlexLayout Wrap="Wrap" JustifyContent="SpaceBetween">
+                    <Border StrokeShape="RoundRectangle 15" StrokeThickness="0" WidthRequest="115" HeightRequest="115" Margin="5">
+                        <Image Aspect="AspectFill" Source="https://picsum.photos/id/20/200" />
+                    </Border>
+                    <Border StrokeShape="RoundRectangle 15" StrokeThickness="0" WidthRequest="115" HeightRequest="115" Margin="5">
+                        <Image Aspect="AspectFill" Source="https://picsum.photos/id/21/200" />
+                    </Border>
+                    <Border StrokeShape="RoundRectangle 15" StrokeThickness="0" WidthRequest="115" HeightRequest="115" Margin="5">
+                        <Image Aspect="AspectFill" Source="https://picsum.photos/id/22/200" />
+                    </Border>
+                    <Border StrokeShape="RoundRectangle 15" StrokeThickness="0" WidthRequest="115" HeightRequest="115" Margin="5">
+                        <Image Aspect="AspectFill" Source="https://picsum.photos/id/30/200" />
+                    </Border>
+                    <Border StrokeShape="RoundRectangle 15" StrokeThickness="0" WidthRequest="115" HeightRequest="115" Margin="5">
+                        <Image Aspect="AspectFill" Source="https://picsum.photos/id/31/200" />
+                    </Border>
+                    <Border StrokeShape="RoundRectangle 15" StrokeThickness="0" WidthRequest="115" HeightRequest="115" Margin="5">
+                        <Image Aspect="AspectFill" Source="https://picsum.photos/id/32/200" />
+                    </Border>
+                </FlexLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Frame Grid.Row="2" Padding="10" BorderColor="Transparent" BackgroundColor="{StaticResource PrimaryColor}">
+            <Grid ColumnDefinitions="*, *, *, *">
+
+                <Image Grid.Column="0" HeightRequest="30" WidthRequest="30">
+                    <Image.Source>
+                        <FontImageSource Glyph="&#xf007;" FontFamily="FontAwesome" Color="{StaticResource UnselectedIconColor}"/>
+                    </Image.Source>
+                </Image>
+                <Image Grid.Column="1" HeightRequest="30" WidthRequest="30">
+                    <Image.Source>
+                        <FontImageSource Glyph="&#xf07c;" FontFamily="FontAwesome" Color="{StaticResource UnselectedIconColor}"/>
+                    </Image.Source>
+                </Image>
+                <Image Grid.Column="2" HeightRequest="30" WidthRequest="30">
+                    <Image.Source>
+                        <FontImageSource Glyph="&#xf03e;" FontFamily="FontAwesome" Color="{StaticResource SelectedIconColor}"/>
+                    </Image.Source>
+                </Image>
+                <Image Grid.Column="3" HeightRequest="30" WidthRequest="30">
+                    <Image.Source>
+                        <FontImageSource Glyph="&#xf001;" FontFamily="FontAwesome" Color="{StaticResource UnselectedIconColor}"/>
+                    </Image.Source>
+                </Image>
+
+            </Grid>
+        </Frame>
+
+    </Grid>
+
+</ContentPage>
